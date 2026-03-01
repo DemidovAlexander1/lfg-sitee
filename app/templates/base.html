@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Familia Gonzalez</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('main.index') }}" {% if request.endpoint == 'main.index' %}class="active"{% endif %}>Главная</a></li>
+                <li><a href="{{ url_for('main.participants') }}" {% if request.endpoint == 'main.participants' %}class="active"{% endif %}>Участники</a></li>
+                <li><a href="{{ url_for('main.legend') }}" {% if request.endpoint == 'main.legend' %}class="active"{% endif %}>Легенда</a></li>
+                <li><a href="{{ url_for('main.gallery') }}" {% if request.endpoint == 'main.gallery' %}class="active"{% endif %}>Фотогалерея</a></li>
+                <li><a href="{{ url_for('main.chat') }}" {% if request.endpoint == 'main.chat' %}class="active"{% endif %}>Чат</a></li>
+                <li><a href="{{ url_for('main.honor') }}" {% if request.endpoint == 'main.honor' %}class="active"{% endif %}>Доска почёта</a></li>
+                <li><a href="{{ url_for('main.calendar') }}" {% if request.endpoint == 'main.calendar' %}class="active"{% endif %}>Календарь</a></li>
+                {% if current_user.is_authenticated and (current_user.is_admin or current_user.can_manage_roles) %}
+    <li><a href="{{ url_for('main.manage_roles') }}" {% if request.endpoint == 'main.manage_roles' %}class="active"{% endif %}>Управление ролями</a></li>
+{% endif %}
+            </ul>
+            <div class="user-status">
+                {% if current_user.is_authenticated %}
+                    <span class="username">{{ current_user.username }}</span>
+                    <a href="{{ url_for('main.logout') }}" class="nav-link">Выйти</a>
+                {% else %}
+                    <span class="guest">ГОСТЬ</span>
+                    <a href="{{ url_for('main.login') }}" class="nav-link">Вход</a>
+                    <a href="{{ url_for('main.register') }}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

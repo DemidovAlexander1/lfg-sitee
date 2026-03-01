@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+    <h2>Загрузить фотографии в галерею</h2>
+
+    <div id="drop-area" class="drop-area">
+        <p>Перетащите файлы сюда или <label for="fileElem" class="btn-gold">выберите</label></p>
+        <input type="file" id="fileElem" name="photos" multiple accept="image/png, image/jpeg, image/gif" style="display:none">
+        <div id="preview" class="preview"></div>
+    </div>
+
+    <button id="uploadBtn" class="btn-gold" style="display:none;">Загрузить</button>
+    <div id="progress" class="progress"></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container" style="max-width: 800px;">
+    <h2>Управление ролями участников</h2>
+
+    <div class="users-list">
+        {% for user in users %}
+        <div class="user-role-card">
+            <div class="user-info">
+                <span class="username">{{ user.username }}</span>
+                <span class="current-role">Текущая роль: <strong>{{ user.role.name if user.role else 'Без роли' }}</strong></span>
+            </div>
+            <form method="POST" action="{{ url_for('main.update_role', user_id=user.id) }}" class="role-form">
+                <select name="role_id" class="role-select">
+                    <option value="">Без роли</option>
+                    {% for role in roles %}
+                    <option value="{{ role.id }}" {% if user.role_id == role.id %}selected{% endif %}>{{ role.name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-gold small">Обновить</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{{ url_for('main.participants') }}" class="btn-gold">Назад к участникам</a>
+    </div>
+</div>
+
+<style>
+.user-role-card {
+    background: #2a2a2a;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.user-info {
+    flex: 1;
+}
+.user-info .username {
+    color: #d4af37;
+    font-size: 1.2em;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+.current-role {
+    color: #ccc;
+    font-size: 0.9em;
+}
+.role-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.role-select {
+    background: #1a1a1a;
+    color: #f0f0f0;
+    border: 1px solid #d4af37;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.role-select option {
+    background: #1a1a1a;
+    color: #f0f0f0;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="chat-container">
+    <h1>Чат семьи <span class="gold">La Familia Gonzalez</span></h1>
+    <div class="chat-wrapper">
+        <div class="online-users">
+            <h3>Участники онлайн</h3>
+            <ul id="online-list">
+                {% for user in users %}
+                    <li>{{ user.username }}</li>
+                {% else %}
+                    <li>Нет пользователей онлайн</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="chat-main">
+            <div class="chat-messages" id="chat-messages">
+                {% for msg in messages %}
+                    <div class="message" data-user="{{ msg.user.username }}">
+                        <span class="msg-user">{{ msg.user.username }}:</span>
+                        <span class="msg-text">{{ msg.content }}</span>
+                        <span class="msg-time">{{ msg.timestamp.strftime('%H:%M') }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if current_user.is_authenticated %}
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <button class="attach-btn" title="Прикрепить файл (скоро)">📎</button>
+                        <textarea id="message-input" placeholder="Введите сообщение..." rows="1"></textarea>
+                    </div>
+                    <button id="send-btn" class="btn-gold" title="Отправить">➤</button>
+                </div>
+            {% else %}
+                <div class="chat-disabled">
+                    <div class="lock-overlay">
+                        <span class="lock-icon">🔒</span>
+                        <p>Чтобы писать в чат, <a href="{{ url_for('main.login') }}">войдите</a>.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

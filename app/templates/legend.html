@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="legend-container">
+    <h1>Легенда семьи <span class="gold">La Familia Gonzalez</span></h1>
+    <div class="legend-timeline">
+        {% for section in sections %}
+        <div class="legend-section" id="{{ section.period }}">
+            <div class="section-header">
+                <h2>{{ section.title }}</h2>
+                {% if section.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/' + section.image_filename) }}" alt="{{ section.title }}" class="section-image">
+                {% else %}
+                <div class="section-image-placeholder">[Фото {{ section.title }}]</div>
+                {% endif %}
+            </div>
+            <div class="section-content">
+                <p>{{ section.content | replace('\n', '<br>') | safe }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

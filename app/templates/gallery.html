@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="gallery-container">
+    <div class="gallery-header">
+        <h1>La Nostra Vetrina <span class="gold">(Наша витрина)</span></h1>
+        {% if current_user.is_authenticated and (current_user.is_admin or current_user.can_manage_roles) %}
+            <a href="{{ url_for('main.upload') }}" class="btn-upload">➕ Добавить фото</a>
+        {% endif %}
+    </div>
+
+    <div class="gallery-grid">
+        {% for photo in photos %}
+        <div class="gallery-item">
+            <div class="photo-container">
+                <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}"
+                     alt="{{ photo.title }}"
+                     class="gallery-img"
+                     onclick="openModal('{{ url_for('static', filename='uploads/' + photo.filename) }}', '{{ photo.title }}')">
+                {% if current_user.is_authenticated and (current_user.is_admin or current_user.can_manage_roles) %}
+                    <a href="{{ url_for('main.delete_photo', photo_id=photo.id) }}"
+                       class="delete-btn"
+                       onclick="return confirm('Удалить это фото?');"
+                       title="Удалить"
+                       style="background: #d4af37 !important; color: #1a1a1a !important; border: none !important;">✖</a>
+                {% endif %}
+            </div>
+            <div class="gallery-info">
+                <h3>{{ photo.title }}</h3>
+                {% if photo.description %}
+                <p>{{ photo.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <p>Пока нет фотографий.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Модальное окно для просмотра фото -->
+<div id="modal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="modal-img">
+    <div id="modal-caption" class="modal-caption"></div>
+</div>
+
+<script>
+function openModal(src, title) {
+    document.getElementById('modal').style.display = 'block';
+    document.getElementById('modal-img').src = src;
+    document.getElementById('modal-caption').innerHTML = title;
+}
+
+function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+}
+
+// Дополнительная защита - принудительно меняем цвет кнопок после загрузки
+document.addEventListener('DOMContentLoaded', function() {
+    var deleteBtns = document.querySelectorAll('.delete-btn');
+    deleteBtns.forEach(function(btn) {
+        btn.style.backgroundColor = '#d4af37';
+        btn.style.color = '#1a1a1a';
+        btn.style.border = 'none';
+    });
+});
+</script>
+{% endblock %}

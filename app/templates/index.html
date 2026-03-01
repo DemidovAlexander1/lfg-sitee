@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>La Familia Gonzalez</h1>
+    <p class="subtitle">Добро пожаловать на сайт семьи.</p>
+    <hr class="separator">
+    <p class="quote">«Кровь делает нас родственниками, но верность делает нас семьёй.»</p>
+    {% if not current_user.is_authenticated %}
+        <div class="hero-buttons">
+            <a href="{{ url_for('main.login') }}" class="btn-gold">Вход</a>
+            <a href="{{ url_for('main.register') }}" class="btn-gold">Регистрация</a>
+        </div>
+    {% else %}
+        <p>Рады видеть вас, <span class="gold">{{ current_user.username }}</span>!</p>
+    {% endif %}
+</div>
+{% endblock %}

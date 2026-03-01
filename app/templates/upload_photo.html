@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="upload-container">
+    <h1>Загрузить фотографию</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.title.label }}<br>
+            {{ form.title(class="form-control") }}
+            {% for error in form.title.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.description.label }}<br>
+            {{ form.description(class="form-control", rows=4) }}
+            {% for error in form.description.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.photo.label }}<br>
+            {{ form.photo(class="form-control-file") }}
+            {% for error in form.photo.errors %}
+            <span class="error">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="form-group">
+            {{ form.submit(class="btn") }}
+        </div>
+    </form>
+    <p><a href="{{ url_for('main.gallery') }}">← Вернуться в галерею</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="honor-container">
+    <h1>Доска почёта <span class="gold">La Familia Gonzalez</span></h1>
+    {% if honor %}
+        <div class="honor-card">
+            <div class="honor-header">
+                <h2>{{ honor.title }}</h2>
+                {% if current_user.is_authenticated and (current_user.is_admin or current_user.can_manage_roles) %}
+                    <a href="{{ url_for('main.honor_edit') }}" class="btn-gold small">✎ Редактировать</a>
+                {% endif %}
+            </div>
+            {% if honor.image_filename %}
+                <div class="honor-image-container">
+                    <img src="{{ url_for('static', filename='uploads/' + honor.image_filename) }}" alt="{{ honor.title }}" class="honor-image">
+                </div>
+            {% else %}
+                <div class="honor-image-placeholder">[Фото отсутствует]</div>
+            {% endif %}
+            <p class="honor-description">{{ honor.description }}</p>
+        </div>
+    {% else %}
+        <p>Пока нет записи на доске почёта.</p>
+        {% if current_user.is_authenticated and (current_user.is_admin or current_user.can_manage_roles) %}
+            <a href="{{ url_for('main.honor_edit') }}" class="btn-gold">Создать запись</a>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
